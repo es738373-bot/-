@@ -1,0 +1,247 @@
+1)                                                                        Блочная сортировка 
+def bucket_sort(arr):
+    if len(arr) <= 1:
+        return arr
+
+    # Определяем минимальное и максимальное значение массива
+    min_val = min(arr)
+    max_val = max(arr)
+    
+    # Количество блоков (например, квадратный корень от длины массива)
+    num_buckets = int(len(arr)**0.5)
+    
+    # Создаем пустые блоки
+    buckets = [[] for _ in range(num_buckets)]
+    
+    # Распределение элементов по блокам
+    for x in arr:
+        index = int((x - min_val) / (max_val - min_val + 1) * num_buckets)
+        buckets[index].append(x)
+    
+    # Сортируем каждый блок отдельно встроенной функцией sorted()
+    result = []
+    for bucket in buckets:
+        	
+    
+    return result
+2)Результат алгоритма:
+Исходный массив: [8, 3, 1, 7, 0, 10, 2]
+Отсортированный массив: [0, 1, 2, 3, 7, 8, 10]
+
+1)                                                                                            Блинная сортировка:
+def flip(arr, k):
+    """Перевернуть первые k элементов массива"""
+    left = 0
+    right = k
+    while left < right:
+        arr[left], arr[right] = arr[right], arr[left]
+        left += 1
+        right -= 1
+
+def find_max_index(arr, n):
+    """Найти индекс наибольшего элемента в первых n элементах массива"""
+    idx = 0
+    for i in range(n):
+        if arr[i] > arr[idx]:
+            idx = i
+    return idx
+
+def pancake_sort(arr):
+    curr_size = len(arr)
+    while curr_size > 1:
+        # Найдем максимальный элемент в несортированной части массива
+        max_idx = find_max_index(arr, curr_size)
+        
+        # Если максимум находится не на последней позиции,
+        # перевернем сначала первый кусок, чтобы переместить максимум вперед,
+        # потом весь кусок, чтобы поставить максимум на последнее место
+        if max_idx != curr_size - 1:
+            flip(arr, max_idx)
+            flip(arr, curr_size - 1)
+            
+        # Уменьшаем размер неотсортированного массива
+        curr_size -= 1
+    return arr
+
+# Пример использования:
+if __name__ == "__main__":
+    array = [3, 6, 2, 4, 5, 1]
+    print("Исходный массив:", array)
+    sorted_array = pancake_sort(array)
+    print("Отсортированный массив:", sorted_array)
+2)Результат:Исходный массив: [3 , 6 ,2 , 4, 5, 1]
+Отсортированный массив: [1, 2, 3, 4, 5, 6]
+Время сортировки: 0.000099 секунд
+
+
+1)                                                                                                   Сортировка бусинами: 
+import time
+
+def bead_sort(arr):
+    def gravity(arr):
+        rows = [[1]*val + [0]*(len(arr)-val) for val in arr]
+        transposed = list(map(list, zip(*rows)))
+        for col in transposed:
+            col.sort(reverse=True)
+        rows = list(map(list, zip(*transposed)))
+        return [sum(row) for row in rows]
+
+    return gravity(arr)
+
+# Функция вывода шагов сортировки (для наглядности)
+def show_steps(arr):
+    steps = []
+    while True:
+        next_arr = bead_sort(arr)
+        steps.append(next_arr[:])
+        if next_arr == sorted(arr):
+            break
+        arr = next_arr
+    return steps
+
+# Пример использования:
+if __name__ == "__main__":
+    array = [5, 3, 1, 7, 4, 6, 2]
+    print("Исходный массив:", array)
+    start_time = time.time()
+    sorted_array = bead_sort(array)
+    end_time = time.time()
+    print("Отсортированный массив:", sorted_array)
+    print(f"Время сортировки: {end_time - start_time:.6f} секунд")
+
+    # Показываем шаги сортировки
+    steps = show_steps(array)
+    print("\nПроцесс сортировки:")
+    for step in steps:
+        print(step)
+2) Результат:
+Исходный массив: [5, 3, 1, 7, 4, 6, 2]
+Отсортированный массив: [7, 6, 5, 4, 3, 2, 1]
+Время сортировки: 0.000099 секунд
+
+
+1)                                                                                                                         Поиск скачками:
+import math
+
+def jump_search(arr, x):
+    n = len(arr)
+    step = int(math.sqrt(n))  # Оптимальное расстояние прыжка
+    prev = 0                  # Текущая стартовая точка
+
+    # Ищем блок, где находится искомый элемент
+    while arr[min(step, n) - 1] < x:
+        prev = step
+        step += int(math.sqrt(n))
+        if prev >= n:
+            return -1          # Элемента нет в массиве
+
+    # Выполняем обычный последовательный поиск в пределах последнего блока
+    while arr[prev] < x:
+        prev += 1
+        if prev == min(step, n):  # Если достигли границы блока
+            return -1              # Элемента нет в данном блоке
+
+    # Нашли элемент
+    if arr[prev] == x:
+        return prev
+    else:
+        return -1                   # Элемента нет в массиве
+
+# Пример использования:
+arr = [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144]
+x = 55
+
+result = jump_search(arr, x)
+
+if result != -1:
+    print(f"Элемент {x} найден на позиции {result}")
+else:
+    print(f"Элемент {x} отсутствует в массиве")
+
+2)Результат:
+Элемент 55 найден на позиции 10
+
+
+
+1)                                                                                                                             Экспотенциальный поиск:
+def exponential_search(arr, target):
+    n = len(arr)
+    if arr[0] == target:
+        return 0  # Первый элемент совпадает с искомым
+
+    # Экспоненциальный рост индекса для нахождения подходящего блока
+    i = 1
+    while i < n and arr[i] <= target:
+        i *= 2
+
+    # Теперь используем бинарный поиск в найденном интервале
+    low = i // 2
+    high = min(i, n - 1)
+    return binary_search(arr, low, high, target)
+
+def binary_search(arr, low, high, target):
+    while low <= high:
+        mid = (low + high) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] < target:
+            low = mid + 1
+        else:
+            high = mid - 1
+    return -1  # Элемент не найден
+
+# Пример использования:
+arr = [1, 3, 5, 8, 10, 12, 15, 18, 20, 25, 30]
+target = 12
+
+result = exponential_search(arr, target)
+
+if result != -1:
+    print(f"Элемент {target} найден на позиции {result}.")
+else:
+    print(f"Элемент {target} не найден.")
+
+2)Результат:
+Элемент 12 найден на позиции 5.
+
+
+1)                                                                                                                                              Поиск тернарный:
+def ternary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    
+    while left <= right:
+        # Разделяем отрезок на три части
+        third = (right - left) // 3
+        mid1 = left + third
+        mid2 = right - third
+        
+        # Проверяем серединные точки
+        if arr[mid1] == target:
+            return mid1
+        if arr[mid2] == target:
+            return mid2
+        
+        # Сокращаем область поиска
+        if target < arr[mid1]:      # Целевой элемент левее первой трети
+            right = mid1 - 1
+        elif target > arr[mid2]:    # Целевой элемент правее второй трети
+            left = mid2 + 1
+        else:                       # Целевой элемент лежит между серединами
+            left = mid1 + 1
+            right = mid2 - 1
+    
+    return -1  # Элемент не найден
+
+# Пример использования:
+arr = [1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21]
+target = 15
+
+result = ternary_search(arr, target)
+
+if result != -1:
+    print(f"Элемент {target} найден на позиции {result}.")
+else:
+    print(f"Элемент {target} не найден.")
+
+2)результат : Элемент 15 найден на позиции 7.
+
